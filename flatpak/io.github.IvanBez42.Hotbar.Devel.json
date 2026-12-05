@@ -21,6 +21,7 @@
     "--filesystem=xdg-data/Steam:ro",
     "--filesystem=xdg-config/heroic:ro",
     "--filesystem=xdg-config/legendary:ro",
+    "--filesystem=xdg-data/com.epicgames.eglv2:ro",
     "--filesystem=xdg-config/itch:ro",
     "--filesystem=xdg-data/lutris:ro",
     "--filesystem=~/.var/app/com.valvesoftware.Steam/data/Steam/:ro",
