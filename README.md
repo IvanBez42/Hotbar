@@ -16,6 +16,7 @@ Hotbar is a minimalistic Adwaita game launcher that brings all of your games tog
 - Steam
 - Games installed as desktop apps
 - Heroic, including Epic, GOG and Amazon games
+- Epic Games Launcher
 - Lutris
 - Legendary
 - itch

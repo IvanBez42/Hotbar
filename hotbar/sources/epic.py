@@ -1,10 +1,15 @@
+import asyncio
 import json
 from collections.abc import Generator
 from gettext import gettext as _
 from json import JSONDecodeError
 from shlex import quote as shell_quote
+from typing import cast
 from urllib.parse import quote as url_quote
 
+from gi.repository import Gio
+
+from hotbar import cover
 from hotbar.games import Game
 
 from . import DATA, OPEN
@@ -19,6 +24,7 @@ def get_games() -> Generator[Game]:
     installations = _installations()
     catalog = _catalog()
 
+    app = cast(Gio.Application, Gio.Application.get_default())
     for entry in installations.values():
         # Version is used instead of complete so that games updating still show up #
         # parentInstallationId will skip addons for games #
@@ -38,13 +44,21 @@ def get_games() -> Generator[Game]:
         app_id = url_quote(f"{namespace}:{item_id}:{artifact_id}", safe="")
         url = f"com.epicgames.launcher://apps/{app_id}?action=launch&silent=true"
 
-        yield Game(
+        game = Game(
             executable=f"{OPEN} {shell_quote(url)}",
             game_id=f"{ID}_{artifact_id}",
             source=ID,
             name=item.get("title") or artifact_id,
             developer=item.get("developer"),
         )
+
+        # Cover downloading in the background #
+        for image in item.get("keyImages", ()):
+            if image.get("type") == "DieselGameBoxTall" and image.get("url"):
+                app.create_asyncio_task(_update_cover(game, image["url"]))
+                break
+
+        yield game
 
 
 # Helper function to get valid game entries#
@@ -77,3 +91,8 @@ def _catalog() -> dict[str, dict]:
         return {}
 
     return items if isinstance(items, dict) else {}
+
+
+# async function to load covers #
+async def _update_cover(game: Game, url: str):
+    game.cover = await asyncio.to_thread(cover.at_url, url)
