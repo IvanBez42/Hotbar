@@ -68,6 +68,16 @@
   </branding>
 
   <releases>
+    <release version="0.2.4" date="2026-12-07">
+      <description>
+        <p>Epic Game Launcher Support:</p>
+        <ul>
+          <li>Gear Lever Appimage Supported and Tested</li>
+          <li>.deb is likely Supported but untested</li>          
+        </ul>
+        <p>Please report any bugs or support you might need.</p>
+      </description>
+    </release>
     <release version="0.2.3" date="2026-11-22">
       <description>
         <p>Better Steam launcher:</p>
