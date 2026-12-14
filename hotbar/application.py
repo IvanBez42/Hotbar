@@ -9,7 +9,6 @@ from gi.repository import Adw
 
 from . import sources
 from .config import APP_ID, PREFIX
-from .ui import PRIMARY_KEY
 from .ui.preferences import Preferences
 from .ui.window import Window
 
@@ -29,8 +28,8 @@ class Application(Adw.Application):
             ("about", lambda *_: self._present_about_dialog()),
             ("quit", lambda *_: self.quit()),
         ))
-        self.set_accels_for_action("app.preferences", (f"{PRIMARY_KEY}comma",))
-        self.set_accels_for_action("app.quit", (f"{PRIMARY_KEY}q",))
+        self.set_accels_for_action("app.preferences", ("<Control>comma",))
+        self.set_accels_for_action("app.quit", ("<Control>q",))
 
         sources.load()
 

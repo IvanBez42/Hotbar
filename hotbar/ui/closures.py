@@ -4,7 +4,6 @@
 # ruff: noqa: D103
 
 import functools
-import sys
 from collections.abc import Callable
 from typing import Concatenate
 
@@ -55,12 +54,3 @@ def if_[T](condition: object, first: T, second: T) -> T:
 @_closure
 def not_(value: object) -> bool:
     return not value
-
-
-@_closure
-def shortcut(default: str, macos: str | None = None) -> Gtk.ShortcutTrigger | None:
-    return Gtk.ShortcutTrigger.parse_string(
-        (macos or default.replace("<Control>", "<Meta>"))
-        if sys.platform.startswith("darwin")
-        else default
-    )

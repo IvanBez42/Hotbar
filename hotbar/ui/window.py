@@ -30,7 +30,7 @@ type _UndoFunc = Callable[[], Any]
 
 
 @Gtk.Template(resource_path=f"{PREFIX}/window.ui")
-@closures.add(closures.if_, closures.shortcut)
+@closures.add(closures.if_)
 class Window(Adw.ApplicationWindow):
     """The main window."""
 

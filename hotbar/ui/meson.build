@@ -33,7 +33,7 @@ blueprints = custom_target(
 )
 
 shortcuts_dialog_blueprint = custom_target(
-    input: host_machine.system() == 'darwin' ? 'shortcuts-dialog-mac.blp' : 'shortcuts-dialog.blp',
+    input: 'shortcuts-dialog.blp',
     output: 'shortcuts-dialog.ui',
     command: [
         blueprint_compiler,
