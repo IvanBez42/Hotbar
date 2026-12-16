@@ -6,7 +6,6 @@ import gettext
 import importlib.resources
 import locale
 import signal
-import sys
 from pathlib import Path
 
 import gi
@@ -14,10 +13,8 @@ import gi
 gi.require_versions({
     "Gtk": "4.0",
     "Adw": "1",
+    "Manette": "0.2",
 })
-
-if sys.platform.startswith("linux"):
-    gi.require_version("Manette", "0.2")
 
 
 from gi.repository import Gio, GLib
@@ -30,9 +27,8 @@ STATE_SETTINGS = Gio.Settings(schema_id=f"{APP_ID}.State")
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
-if sys.platform.startswith("linux"):
-    locale.bindtextdomain("hotbar", LOCALEDIR)
-    locale.textdomain("hotbar")
+locale.bindtextdomain("hotbar", LOCALEDIR)
+locale.textdomain("hotbar")
 
 gettext.bindtextdomain("hotbar", LOCALEDIR)
 gettext.textdomain("hotbar")
