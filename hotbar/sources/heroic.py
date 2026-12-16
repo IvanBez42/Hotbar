@@ -15,15 +15,13 @@ from typing import Any, override
 from hotbar import cover
 from hotbar.games import Game
 
-from . import APPDATA, APPLICATION_SUPPORT, CONFIG, FLATPAK, OPEN
+from . import CONFIG, FLATPAK, OPEN
 
 ID, NAME = "heroic", _("Heroic")
 
 _CONFIG_PATHS = (
     CONFIG / "heroic",
     FLATPAK / "com.heroicgameslauncher.hgl" / "config" / "heroic",
-    APPDATA / "heroic",
-    APPLICATION_SUPPORT / "heroic",
 )
 
 

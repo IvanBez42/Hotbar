@@ -14,15 +14,13 @@ from gi.repository import Gio
 from hotbar import cover
 from hotbar.games import Game
 
-from . import APPDATA, APPLICATION_SUPPORT, CONFIG, FLATPAK, OPEN
+from . import CONFIG, FLATPAK, OPEN
 
 ID, NAME = "itch", _("itch")
 
 _CONFIG_PATHS = (
     CONFIG / "itch",
     FLATPAK / "io.itch.itch" / "config" / "itch",
-    APPDATA / "itch",
-    APPLICATION_SUPPORT / "itch",
 )
 
 _QUERY = """

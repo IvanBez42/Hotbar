@@ -19,7 +19,7 @@ from gi.repository import Gdk
 from hotbar import cover
 from hotbar.games import Game
 
-from . import APPLICATION_SUPPORT, DATA, FLATPAK, PROGRAM_FILES_X86
+from . import DATA, FLATPAK
 
 ID, NAME = "steam", _("Steam")
 
@@ -27,8 +27,6 @@ _DATA_PATHS = (
     Path.home() / ".steam" / "steam",
     DATA / "Steam",
     FLATPAK / "com.valvesoftware.Steam" / "data" / "Steam",
-    PROGRAM_FILES_X86 / "Steam",
-    APPLICATION_SUPPORT / "Steam",
 )
 
 _MANIFEST_INSTALLED_MASK = 4
