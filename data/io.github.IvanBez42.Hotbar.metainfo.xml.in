@@ -68,6 +68,11 @@
   </branding>
 
   <releases>
+    <release version="0.2.5" date="2026-12-20">
+      <description>
+        <p>Steam import hotfix and windows/macos support dropped</p>
+      </description>
+    </release>
     <release version="0.2.4" date="2026-12-07">
       <description>
         <p>Epic Game Launcher Support:</p>
