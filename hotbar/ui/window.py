@@ -3,15 +3,15 @@
 # SPDX-FileCopyrightText: Copyright 2022-2026 kramo
 # SPDX-FileCopyrightText: Copyright 2025 Jamie Gravendeel
 
-import sys
 from collections.abc import Callable
 from gettext import gettext as _
 from typing import Any, cast
 
 from gi.repository import Adw, Gio, GLib, GObject, Gtk
 
-from hotbar import STATE_SETTINGS
+from hotbar import STATE_SETTINGS, gamepads
 from hotbar.config import PREFIX, PROFILE
+from hotbar.gamepads import Gamepad
 from hotbar.games import Game
 
 from . import closures, games, sources
@@ -20,17 +20,13 @@ from .game_item import GameItem  # noqa: F401
 from .games import GameActions
 from .sources import SourceSidebarItem
 
-if sys.platform.startswith("linux"):
-    from hotbar import gamepads
-    from hotbar.gamepads import Gamepad
-
 GObject.type_ensure(GObject.SignalGroup)
 
 type _UndoFunc = Callable[[], Any]
 
 
 @Gtk.Template(resource_path=f"{PREFIX}/window.ui")
-@closures.add(closures.if_, closures.shortcut)
+@closures.add(closures.if_)
 class Window(Adw.ApplicationWindow):
     """The main window."""
 
@@ -121,8 +117,7 @@ class Window(Adw.ApplicationWindow):
     @Gtk.Template.Callback()
     @staticmethod
     def _show_sidebar_title(_this, layout: str) -> bool:
-        right_window_controls = layout.replace("appmenu", "").startswith(":")
-        return right_window_controls and not sys.platform.startswith("darwin")
+        return layout.replace("appmenu", "").startswith(":")
 
     @Gtk.Template.Callback()
     def _navigate(self, sidebar: Adw.Sidebar, index: int):
@@ -134,9 +129,8 @@ class Window(Adw.ApplicationWindow):
 
     @Gtk.Template.Callback()
     def _setup_gamepad_monitor(self, *_args):
-        if sys.platform.startswith("linux"):
-            Gamepad.window = self  # pyright: ignore[reportPossiblyUnboundVariable]
-            gamepads.setup_monitor()  # pyright: ignore[reportPossiblyUnboundVariable]
+        Gamepad.window = self
+        gamepads.setup_monitor()
 
     @Gtk.Template.Callback()
     def _show_details(self, grid: Gtk.GridView, position: int):

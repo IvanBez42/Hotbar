@@ -3,7 +3,6 @@
 # SPDX-FileCopyrightText: Copyright 2025 Jamie Gravendeel
 
 
-import sys
 from datetime import UTC, datetime
 from gettext import gettext as _
 from typing import Any, cast
@@ -152,13 +151,6 @@ class GameDetails(Adw.NavigationPage):
         filename = _("file.txt")
         path = _("/path/to/{}")
         command = "xdg-open"
-
-        if sys.platform.startswith("darwin"):
-            command = "open"
-        elif sys.platform.startswith("win32"):
-            executable += ".exe"
-            path = _(r"C:\path\to\{}")
-            command = "start"
 
         return label.format(
             executable,

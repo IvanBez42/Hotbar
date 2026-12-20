@@ -6,7 +6,6 @@
 import importlib
 import os
 import pkgutil
-import sys
 import time
 from collections.abc import Generator
 from functools import cache
@@ -37,20 +36,7 @@ else:
 
 FLATPAK = Path.home() / ".var" / "app"
 
-PROGRAM_FILES_X86 = Path(os.getenv("PROGRAMFILES(X86)", r"C:\Program Files (x86)"))
-APPDATA = Path(os.getenv("APPDATA", r"C:\Users\Default\AppData\Roaming"))
-LOCAL_APPDATA = Path(
-    os.getenv("CSIDL_LOCAL_APPDATA", r"C:\Users\Default\AppData\Local")
-)
-
-APPLICATION_SUPPORT = Path.home() / "Library" / "Application Support"
-
-if sys.platform.startswith("darwin"):
-    OPEN = "open"
-elif sys.platform.startswith("win32"):
-    OPEN = "start"
-else:
-    OPEN = "xdg-open"
+OPEN = "xdg-open"
 
 
 class _SourceModule(Protocol):

@@ -16,17 +16,17 @@ template $Window: Adw.ApplicationWindow {
 
   ShortcutController {
     Shortcut {
-      trigger: bind $shortcut("<Control>f");
+      trigger: "<Control>f";
       action: "action(win.search)";
     }
 
     Shortcut {
-      trigger: bind $shortcut("<Control>h", "<Meta><Shift>h");
+      trigger: "<Control>h";
       action: "action(win.show-hidden)";
     }
 
     Shortcut {
-      trigger: bind $shortcut("<Control>z");
+      trigger: "<Control>z";
       action: "action(win.undo)";
     }
 
@@ -36,12 +36,12 @@ template $Window: Adw.ApplicationWindow {
     }
 
     Shortcut {
-      trigger: bind $shortcut("<Control>w");
+      trigger: "<Control>w";
       action: "action(window.close)";
     }
 
     Shortcut {
-      trigger: bind $shortcut("<Control>n");
+      trigger: "<Control>n";
       action: "action(game.add)";
     }
   }
