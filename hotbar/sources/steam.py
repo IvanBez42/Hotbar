@@ -113,11 +113,7 @@ def get_games() -> Generator[Game]:
     """Installed Steam games."""
     appcache = _data_dir() / "appcache"
     librarycache = appcache / "librarycache"
-    if (shards := appcache / "appinfo").is_dir():
-        appinfo = defaultdict(_AppInfo, _parse_appinfo_shards(shards))
-    else:
-        with (appcache / "appinfo.vdf").open("rb") as fp:
-            appinfo = defaultdict(_AppInfo, _parse_appinfo_vdf(fp))
+    appinfo = defaultdict(_AppInfo, _load_appinfo(appcache))
 
     appids = set()
     for manifest in _manifests():
@@ -150,6 +146,15 @@ def get_games() -> Generator[Game]:
             developer=developer,
             cover=_find_cover(librarycache / appid, capsule),
         )
+
+
+def _load_appinfo(appcache: Path) -> Generator[tuple[str, _AppInfo]]:
+    if (shards := appcache / "appinfo").is_dir():
+        yield from _parse_appinfo_shards(shards)
+        return
+
+    with (appcache / "appinfo.vdf").open("rb") as fp:
+        yield from _parse_appinfo_vdf(fp)
 
 
 def _data_dir() -> Path:
