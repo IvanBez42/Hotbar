@@ -34,6 +34,10 @@ _RELEVANT_TYPES = "game", "demo", "mod"
 _CAPSULE_NAMES = "library_600x900.jpg", "library_capsule.jpg", "capsule_231x87.jpg"
 _CAPSULE_KEYS = ("library_assets_full", "library_capsule", "image"), ("small_capsule",)
 _APPINFO_MAGIC = b")DV\x07"
+_SHARD_MAGIC = b"*DV\x07"
+_SHARD_HEADER = struct.Struct("<11I")
+_SHARD_ENTRY = struct.Struct("<3I68x")
+_SHARD_HASH_SIZE = 20
 _VDF_TYPES = {
     b"\x00": lambda fp, table: dict(_load_binary_vdf(fp, table)),
     b"\x01": lambda fp, _: _read_string(fp),
@@ -107,9 +111,13 @@ class _AppInfo(NamedTuple):
 
 def get_games() -> Generator[Game]:
     """Installed Steam games."""
-    librarycache = _data_dir() / "appcache" / "librarycache"
-    with (_data_dir() / "appcache" / "appinfo.vdf").open("rb") as fp:
-        appinfo = defaultdict(_AppInfo, _parse_appinfo_vdf(fp))
+    appcache = _data_dir() / "appcache"
+    librarycache = appcache / "librarycache"
+    if (shards := appcache / "appinfo").is_dir():
+        appinfo = defaultdict(_AppInfo, _parse_appinfo_shards(shards))
+    else:
+        with (appcache / "appinfo.vdf").open("rb") as fp:
+            appinfo = defaultdict(_AppInfo, _parse_appinfo_vdf(fp))
 
     appids = set()
     for manifest in _manifests():
@@ -196,6 +204,26 @@ def _parse_appinfo_vdf(fp: BinaryIO) -> Generator[tuple[str, _AppInfo]]:
     while appid := struct.unpack("<I", fp.read(4))[0]:
         fp.seek(64, SEEK_CUR)
         yield str(appid), _AppInfo.from_vdf(fp, table)
+
+
+# https://github.com/SteamDatabase/SteamAppInfo
+def _parse_appinfo_shards(directory: Path) -> Generator[tuple[str, _AppInfo]]:
+    for shard in directory.glob("appinfo_*.vdf"):
+        with shard.open("rb") as fp:
+            header = fp.read(_SHARD_HEADER.size)
+            if header[:4] != _SHARD_MAGIC:
+                _logger.warning(
+                    "Magic number mismatch, parsing %s will likely fail.", shard.name
+                )
+
+            index_size, string_count, table_size = _SHARD_HEADER.unpack(header)[5:8]
+            index = tuple(_SHARD_ENTRY.iter_unpack(fp.read(index_size)))
+            table = tuple(_read_string(fp) for _ in range(string_count))
+
+            data_start = _SHARD_HEADER.size + index_size + table_size
+            for appid, offset, _ in index:
+                fp.seek(data_start + offset + _SHARD_HASH_SIZE)
+                yield str(appid), _AppInfo.from_vdf(fp, table)
 
 
 def _load_binary_vdf(
